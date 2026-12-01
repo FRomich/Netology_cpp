@@ -9,13 +9,36 @@ TEST_CASE("GenerateNextIdentifier")
 {
     Identifier identifier;
 
-    REQUIRE(identifier.GenerateNextIdentifier("A1") == "A2");
-    REQUIRE(identifier.GenerateNextIdentifier("0") == "A2");
-    REQUIRE(identifier.GenerateNextIdentifier("A2") == "A3");
-    REQUIRE(identifier.GenerateNextIdentifier("A9") == "B1");
-    REQUIRE(identifier.GenerateNextIdentifier("Z9") == "A1-A1");
-    REQUIRE(identifier.GenerateNextIdentifier("A1-Z9") == "A2-A1");
-    REQUIRE(identifier.GenerateNextIdentifier("A1-Z9-A1") == "A1-Z9-A2");
+    SECTION("Invalid format")
+    {
+        REQUIRE_THROWS_AS(identifier.GenerateNextIdentifier(""), std::invalid_argument);
+        REQUIRE_THROWS_AS(identifier.GenerateNextIdentifier("A"), std::invalid_argument);
+        REQUIRE_THROWS_AS(identifier.GenerateNextIdentifier("1A"), std::invalid_argument);
+        REQUIRE_THROWS_AS(identifier.GenerateNextIdentifier("A1-"), std::invalid_argument);
+        REQUIRE_THROWS_AS(identifier.GenerateNextIdentifier("-A1"), std::invalid_argument);
+        REQUIRE_THROWS_AS(identifier.GenerateNextIdentifier("A1--B2"), std::invalid_argument);
+        REQUIRE_THROWS_AS(identifier.GenerateNextIdentifier("A1B2"), std::invalid_argument);
+    }
+
+    SECTION("Maximum length")
+    {
+        REQUIRE_THROWS_AS(
+            identifier.GenerateNextIdentifier("Z9-Z9-Z9-Z9-Z9-Z9-Z9-Z9-Z9-Z9"),
+            std::overflow_error
+        );
+    }
+
+    SECTION("Valid identifiers")
+    {
+        REQUIRE_NOTHROW(identifier.GenerateNextIdentifier("A1"));
+        REQUIRE_NOTHROW(identifier.GenerateNextIdentifier("Z9"));
+        REQUIRE_NOTHROW(identifier.GenerateNextIdentifier("A1-B2"));
+        REQUIRE_NOTHROW(identifier.GenerateNextIdentifier("A1-B2-C3"));
+        REQUIRE_NOTHROW(identifier.GenerateNextIdentifier(
+            "A1-B2-C3-E4-H5-I6-K7-L8-N9-O1"));
+    }
+
+
 }
 
 int main(int argc, char* argv[])

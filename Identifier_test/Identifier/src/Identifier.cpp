@@ -5,6 +5,9 @@ Identifier::Identifier() = default;
 
 std::string Identifier::GenerateNextIdentifier(const std::string& identifier)
 {
+    if (!IsValidIdentifier(identifier))
+        throw std::invalid_argument("Invalid identifier");
+
     std::string result = identifier;
 
     for (std::size_t i = result.size(); i > 0; --i)
@@ -40,8 +43,48 @@ std::string Identifier::GenerateNextIdentifier(const std::string& identifier)
         symbol = LETTERS[0];
     }
 
-    if (std::count(result.begin(), result.end(), '-') >= 9)
+    if (std::count(result.begin(), result.end(), '-') >= MAX_GROUPS - 1)
         throw std::overflow_error("Maximum identifier length reached");
 
     return "A1-" + result;
+}
+
+bool Identifier::IsValidIdentifier(const std::string& identifier) const
+{
+    if (identifier.empty())
+        return false;
+
+    std::size_t groupCount = 0;
+    std::size_t pos = 0;
+
+    while (pos < identifier.size())
+    {
+        if (std::strchr(LETTERS, identifier[pos]) == nullptr)
+            return false;
+
+        ++pos;
+
+        if (pos >= identifier.size() ||
+            std::strchr(DIGITS, identifier[pos]) == nullptr)
+            return false;
+
+        ++pos;
+        ++groupCount;
+
+        if (groupCount > MAX_GROUPS)
+            return false;
+
+        if (pos == identifier.size())
+            return true;
+
+        if (identifier[pos] != '-')
+            return false;
+
+        ++pos;
+
+        if (pos == identifier.size())
+            return false;
+    }
+
+    return false;
 }

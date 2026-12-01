@@ -15,9 +15,12 @@ public:
     /// </summary>
     /// <param name="identifier"></param>
     /// <returns></returns>
-    std::string GenerateNextIdentifier(const std::string &identifier);
+    std::string GenerateNextIdentifier(const std::string& identifier);
 
 private:
     static constexpr char LETTERS[] = "ABCEHIKLNOPRSTUWXYZ";
     static constexpr char DIGITS[] = "123456789";
+    static constexpr std::size_t MAX_GROUPS = 10;
+
+    bool IsValidIdentifier(const std::string& identifier) const;
 };
