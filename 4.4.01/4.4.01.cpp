@@ -162,6 +162,7 @@ TEST_CASE("Test list", "[list]")
         REQUIRE(list.PopBack() == 20);
         REQUIRE(list.PopBack() == 10);
         REQUIRE(list.Empty());
+        REQUIRE_THROWS_AS(list.PopBack(), std::runtime_error);
     }
 
     SECTION("PopFront")
@@ -174,6 +175,23 @@ TEST_CASE("Test list", "[list]")
         REQUIRE(list.PopFront() == 10);
         REQUIRE(list.PopFront() == 20);
         REQUIRE(list.Empty());
+        REQUIRE_THROWS_AS(list.PopFront(), std::runtime_error);
+    }
+
+    SECTION("Comprehensive")
+    {
+        List list;
+        REQUIRE(list.Empty());
+        list.PushBack(30);
+        list.PushFront(20);
+        list.PushFront(10);
+        REQUIRE(list.Size() == 3);
+        REQUIRE(list.PopBack() == 30);
+        REQUIRE(list.PopFront() == 10);
+        REQUIRE(list.PopBack() == 20);
+        REQUIRE(list.Empty());
+        REQUIRE_THROWS_AS(list.PopFront(), std::runtime_error);
+        REQUIRE_THROWS_AS(list.PopBack(), std::runtime_error);
     }
 }
 
