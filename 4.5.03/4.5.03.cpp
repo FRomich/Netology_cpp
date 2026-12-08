@@ -46,7 +46,7 @@ int main(int argc, char* argv[])
 	std::cout << "[IN]: ";
 	print_vector(in);
 
-	Div3 div3 = std::for_each(in.begin(), in.end(), Div3{});
+	auto div3 = std::for_each(in.begin(), in.end(), Div3{});
 
 	std::cout << "[OUT]: get_sum() = " << div3.get_sum() << '\n';
 	std::cout << "[OUT]: get_count() = " << div3.get_count() << '\n';
