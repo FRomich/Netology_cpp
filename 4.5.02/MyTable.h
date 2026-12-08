@@ -43,9 +43,9 @@ public:
             return *this;
 
         MyTable temp(other);
-        std::swap(m_col, other.m_col);
-        std::swap(m_row, other.m_row);
-        std::swap(m_array, other.m_array);
+        std::swap(m_col, temp.m_col);
+        std::swap(m_row, temp.m_row);
+        std::swap(m_array, temp.m_array);
 
         return *this;
     }
@@ -92,7 +92,7 @@ public:
         return *this;
     }
 
-    const size_t Size() const
+    std::size_t Size() const noexcept
     {
         return m_col * m_row;
     }
