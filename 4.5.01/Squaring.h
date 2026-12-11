@@ -1,17 +1,23 @@
 #pragma once
 #include <vector>
+#include <algorithm>
 
-template<typename Type>
-Type sqr(Type a)
+template<typename T>
+T sqr(T a)
 {
 	return a * a;
 }
 
-template<>
-std::vector<int> sqr(std::vector<int> a)
+template<typename T>
+std::vector<T> sqr(const std::vector<T>& a)
 {
-	for (auto& value : a)
-		value *= value;
+    std::vector<T> result = a;
 
-	return a;
+    std::for_each(result.begin(), result.end(),
+        [](T& value)
+        {
+            value *= value;
+        });
+
+    return result;
 }
