@@ -1,5 +1,9 @@
 #pragma once
 
+#include <cstddef>   
+#include <stdexcept> 
+#include <utility>   
+
 template<class T>
 class MyVector
 {
