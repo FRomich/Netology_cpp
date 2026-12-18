@@ -13,8 +13,13 @@ public:
 	MyUniquePtr& operator=(const MyUniquePtr&) = delete;
 
 
-	T& operator*() const {
-		return *m_ptr; }
+	T& operator*() const 
+	{
+		if (m_ptr == nullptr)
+			throw std::runtime_error("Dereferencing nullptr");
+
+		return *m_ptr; 
+	}
 
 	T* release() noexcept
 	{
